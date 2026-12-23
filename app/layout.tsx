@@ -101,7 +101,6 @@ const personJsonLd = {
   jobTitle: 'Fullstack Engineer',
   description: DESCRIPTION,
   email: 'hammadnaseer2230@gmail.com',
-  telephone: '+49 15252067067',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ilmenau',

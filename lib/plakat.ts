@@ -41,7 +41,7 @@ export const stats = [
   { value: 2, suffix: '+', label: 'years full-time\nindustry experience' },
   { value: 6, label: 'production systems\nshipped & live' },
   { value: 3, label: 'web apps with\nzero downtime' },
-  { text: 'C1 · B1', label: 'English · German\nUrdu native' },
+  { text: 'C1 · A2', label: 'English · German\nUrdu native' },
 ] as const
 
 export const capabilities = [
@@ -82,9 +82,9 @@ export const projects: Project[] = [
   {
     no: '01',
     type: 'Robotik · Autonomes Fahren',
-    title: 'Autonomous Overtaking — Quanser QCar 2 × ROSbot 2',
-    desc: 'A self-driving 1/10-scale vehicle on a physical indoor track. Cartographer pure-localization against a saved map, a CasADi/IPOPT model-predictive controller tracking a recorded trajectory at 12.5 Hz on the Jetson, and RPLidar-based detection driving a behaviour state machine that swings out, passes a moving ROSbot 2 and returns to the reference line. Tracking error 1–4 cm over continuous laps.',
-    stack: ['ROS 2 Humble', 'CasADi', 'IPOPT', 'Cartographer SLAM', 'RPLidar A2M12', 'Nav2', 'Python', 'C++'],
+    title: 'Autonomous Overtaking — Quanser QCar 2 × ROSbot 3',
+    desc: 'A self-driving 1/10-scale vehicle on a physical indoor track. Cartographer pure-localization against a saved map, a CasADi/IPOPT model-predictive controller tracking a recorded trajectory at 12.5 Hz on the Jetson, and RPLidar-based detection driving a behaviour state machine that swings out, passes a moving ROSbot 3 and returns to the reference line. Tracking error 2–6 cm over autonomous laps.',
+    stack: ['ROS 2 Humble', 'CasADi', 'IPOPT', 'Cartographer SLAM', 'RPLidar A2M12', 'Nav2', 'Python'],
     liveLabel: 'Live · physical vehicle',
     chips: ['TU Ilmenau · privat'],
   },
@@ -155,16 +155,6 @@ export const experience = [
     ],
   },
   {
-    when: '2024 — 2025 · Pakistan',
-    role: 'RAG Developer',
-    org: 'Jataq Technologies',
-    points: [
-      "Support was buried in repetitive questions, so I built a <b>RAG pipeline</b> to answer them, tuned the prompt chain, and wired it into the existing site over REST.",
-      "When the team needed a direction for its AI tooling, I benchmarked the main LLM frameworks, presented what I found, and we put the winner into the production stack.",
-      "Shipped three production web apps here, building the full Node.js/React stack and running the Docker CI/CD pipelines myself, from first commit to release.",
-    ],
-  },
-  {
     when: '2023 — 2024 · Pakistan',
     role: 'Artificial Intelligence Engineer',
     org: 'VisionTech360',
@@ -202,7 +192,7 @@ export const research: Research[] = [
     grade: 'Laufend · SS2026 Group Study',
     red: true,
     title: 'Modular ROS2 Autonomy',
-    body: 'A modular autonomous-driving architecture with defined subsystem interfaces for perception, control and safety. Taken from Gazebo onto a physical Quanser QCar 2: Cartographer localization, an MPC path follower and LiDAR-based overtaking of a moving ROSbot 2.',
+    body: 'A modular autonomous-driving architecture with defined subsystem interfaces for perception, control and safety. Taken from Gazebo onto a physical Quanser QCar 2: Cartographer localization, an MPC path follower and LiDAR-based overtaking of a moving ROSbot 3.',
   },
   {
     grade: 'Note 1,3 · Research Skills',

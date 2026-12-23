@@ -42,12 +42,9 @@ export const THREADS: Thread[] = [
         body: "An ONNX embedding service running ~3× faster on CPU, HNSW vector search returning the top-30 in about 10 ms, and a cross-encoder reranker for top-10 precision. Nothing leaves the machine.",
         stack: ["Python", "FastAPI", "sentence-transformers", "ONNX Runtime", "Redis Stack (HNSW)", "Docker"],
         links: [{ label: "GitHub ↗", href: "https://github.com/6hammad9" }] },
-      { title: "Chronos for Energy Forecasting", tag: "Fraunhofer IOSB", line: "Extending a foundation model to load, generation and price data.",
-        body: "At Fraunhofer IOSB I profile Amazon's Chronos model for accuracy, robustness and runtime against public energy-market datasets, then design architecture extensions that adapt foundation-model methods to how energy markets actually behave.",
-        stack: ["PyTorch", "Time series", "Foundation models", "Python"], links: [] },
-      { title: "Docker CI/CD, three apps deep", tag: "Jataq Technologies", line: "First commit to release, run by one person: me.",
-        body: "Three production web apps on a Node/React stack, with the Docker CI/CD pipelines built and maintained solo. Also a RAG pipeline wired into the live site over REST, because support was drowning in the same four questions.",
-        stack: ["Docker", "GitHub Actions", "Node.js", "REST"], links: [] },
+      { title: "Chronos-2 Holiday Forecasting", tag: "Fraunhofer IOSB-AST", line: "Holiday forecast error cut by 70%, without retraining the model.",
+        body: "Chronos-2, a pretrained time-series model, forecasts German electricity demand well on normal days and badly on public holidays, because nothing tells it the date. I first tested why it fails, then supplied the missing information through its input: Sunday-like history plus calendar covariates. Across 61 holidays (2020–2026) the mean absolute error fell from 5,770 to 1,711 MW, with the model's weights untouched. For comparison I also trained a 768-parameter holiday vector on the frozen model. All on public SMARD grid data.",
+        stack: ["PyTorch", "Chronos-2", "Time series", "Parameter-efficient fine-tuning", "Python"], links: [] },
     ],
   },
   {
@@ -55,8 +52,8 @@ export const THREADS: Thread[] = [
     blurb: "Cameras pointed at real rooms, and the models that have to make sense of them while someone is standing there waiting.",
     items: [
       { title: "EMACS — Multi-Camera Access Control", tag: "Live · multi-site", line: "React dashboard over a real-time face-recognition backend.",
-        body: "A React dashboard, a Node/Express REST API and MongoDB, deployed via Docker across multiple live camera installations. Underneath sits a concurrent backend handling several video feeds at once, tracking whitelist state in real time and timestamping every event. Proof of concept to production.",
-        stack: ["React", "Node.js", "Express", "MongoDB", "Docker", "YOLOv8", "ONNX"], links: [] },
+        body: "A React dashboard, a Node/Express REST API and MongoDB, deployed via Docker across multiple live camera installations. Underneath sits a concurrent backend handling several video feeds at once, tracking whitelist state in real time and timestamping every event. Proof of concept to production. The screenshots and demo video show my own rebuild, not a client installation.",
+        stack: ["React", "Node.js", "Express", "MongoDB", "Docker", "YOLOv8", "ONNX"], links: [{ label: "Demo video ↗", href: "https://www.loom.com/share/cd1d1874d01748b88ab9dc6cae209953" }] },
       { title: "WorkAI — Industrial AI Monitoring", tag: "Full-stack", line: "Pose estimation and face recognition, as backend services.",
         body: "A real-time React monitoring dashboard with Node REST APIs and MongoDB event logging, all containerised. The pose-estimation and face-recognition pipelines are exposed as services rather than bolted into the app.",
         stack: ["React", "Node.js", "MongoDB", "Docker", "YOLOv8", "ONNX"],
@@ -67,14 +64,14 @@ export const THREADS: Thread[] = [
     id: "hardware", label: "Hardware", x: 20, y: 70,
     blurb: "Mostly the QCar. Where the code stops being an abstraction and something in the room actually moves — or gets warm, or refuses to.",
     items: [
-      { title: "QCar Autonomous Overtaking", tag: "QCar 2 × ROSbot 2", line: "A 1/10-scale car that passes a moving obstacle on a real track.",
-        body: "A self-driving 1/10-scale vehicle on a physical indoor track. Cartographer pure-localization against a saved map, a CasADi/IPOPT model-predictive controller tracking a recorded trajectory at 12.5 Hz on the Jetson, and RPLidar-based detection driving a behaviour state machine that swings out, passes a moving ROSbot 2 and returns to the reference line. Tracking error 1–4 cm over continuous laps.",
-        stack: ["ROS 2 Humble", "CasADi", "IPOPT", "Cartographer SLAM", "RPLidar A2M12", "Nav2", "Python", "C++"], links: [] },
-      { title: "TEC Cooling Control", tag: "Note 1,3", line: "PID with anti-windup on an Arduino. 34 min rise time.",
-        body: "Modelled a thermoelectric cooling system as PT2 plus dead time, identified the parameters with an open-loop step test, then tuned a PID controller with anti-windup on Arduino. Steady-state error under 0.3 °C.",
+      { title: "QCar Autonomous Overtaking", tag: "QCar 2 × ROSbot 3", line: "A 1/10-scale car that passes a moving obstacle on a real track.",
+        body: "A TU Ilmenau group project: a self-driving 1/10-scale car on a physical indoor track. I worked on the QCar side: model predictive control, overtaking and vehicle-to-vehicle communication. The CasADi/IPOPT controller tracks a recorded route at 12.5 Hz on the Jetson, with 2–6 cm tracking error over autonomous laps. The ROSbot 3 broadcasts its position over UDP; the QCar combines that with LiDAR checks to swing out, pass and return to its lane.",
+        stack: ["ROS 2 Humble", "Python", "CasADi", "IPOPT", "V2V / UDP", "Cartographer SLAM", "RPLidar A2M12"], links: [] },
+      { title: "TEC Cooling Control", tag: "Note 1,3", line: "PID with anti-windup on an Arduino Mega. 34 min rise time.",
+        body: "Modelled a thermoelectric cooling system as PT2 plus dead time, identified the parameters with an open-loop step test, then tuned a PID controller with anti-windup on an Arduino Mega. It holds the chamber within ±0.3 °C of the 13 °C setpoint.",
         stack: ["Control theory", "Arduino", "PID", "System identification"], links: [] },
-      { title: "Modular ROS2 Autonomy", tag: "In progress", line: "Subsystem interfaces for perception, control and safety.",
-        body: "A modular autonomous-driving architecture with explicitly defined interfaces between perception, control and safety, coordinating multi-agent interaction in Gazebo Sim. Group study, SS2026, still very much open on the workbench.",
+      { title: "Modular ROS2 Autonomy", tag: "Group study · SS2026", line: "Subsystem interfaces for perception, control and safety.",
+        body: "A modular autonomous-driving architecture with explicitly defined interfaces between perception, control and safety, coordinating multi-agent interaction in Gazebo Sim. The groundwork for the QCar overtaking project.",
         stack: ["ROS2", "Gazebo Sim", "Architecture", "Safety"], links: [] },
       { title: "UAV Multi-Object Tracking", tag: "Note 1,3", line: "ByteTrack vs. Norfair, benchmarked properly.",
         body: "A real-time tracking pipeline benchmarked on MOTA, ID-switch rate and FPS across simulated UAV flight manoeuvres — the interesting result being how differently the two trackers fail rather than which one wins.",
@@ -89,6 +86,10 @@ export const THREADS: Thread[] = [
         body: "A medical chatbot that runs entirely on your own machine. TinyLlama 1.1B fine-tuned with QLoRA: the base model loads in 4-bit NF4 at around 900 MB instead of 4.4 GB, and LoRA trains 12.6 M parameters — 1.13% of the model — so the whole run fits in a 4 GB RTX 3050. The training set is WebMD SQuAD v2 regrouped by article into 7,664 examples across 3,832 conditions, each one teaching the same four-section answer: possible causes, home management, red flags, and a reminder to see an actual doctor. The adapter is merged back into the base, converted to GGUF q8_0 at 1.17 GB and registered with Ollama. At query time a ChromaDB index of 19,725 WebMD Q&As, embedded with all-MiniLM-L6-v2, returns the top three matches into the prompt — so the answers are grounded in real content rather than whatever a 1B model happens to remember. FastAPI behind a single-file frontend, with a keyword safety filter in front of both.",
         stack: ["TinyLlama 1.1B", "QLoRA / PEFT", "bitsandbytes", "GGUF", "Ollama", "ChromaDB", "LangChain", "FastAPI"],
         links: [{ label: "Model card ↗", href: "https://huggingface.co/HammadNaseer/medichat-tinyllama-q8" }] },
+      { title: "Heidi Lead Pipeline", tag: "Claude API · case study", line: "An AI agent researches companies; code checks every claim.",
+        body: "Built for an AI Agent Builder case study. The pipeline found 2,080 property-management companies in Berlin and had an agent research 1,563 of their websites. Every fact needs a source page and a word-for-word quote, and code checks that quote against the page: 96% of claims were confirmed. Total AI cost: $2.93. Budget limits, checkpoints and a quality gate keep long runs under control, and 247 tests cover the deterministic parts.",
+        stack: ["Python", "Claude API", "Agents", "Google Places API", "pytest"],
+        links: [{ label: "GitHub ↗", href: "https://github.com/6hammad9/heidi-lead-pipeline" }] },
       { title: "AI Debate Agent", tag: "LangChain", line: "An LLM that argues with itself, with citations.",
         body: "An agent with dynamic tool use: live web-search grounding, chain-of-thought reasoning, and structured argument / counter-argument output with citation tracking. It is better at debating than I am, which was not the goal.",
         stack: ["Python", "LangChain", "Gemini API", "Web Search API"],
@@ -127,9 +128,9 @@ export const THREADS: Thread[] = [
     blurb: "Measurements first, opinions after. Forecasting, benchmarking, and publishing the error alongside the answer.",
     items: [
       { title: "CertiRoute — heat-aware shift timing", tag: "Live · Streamlit", line: "Tells an outdoor crew what hour to start today.",
-        body: "A dispatcher marks the crew base and work sites on a map. CertiRoute reads today's street-level heat from FortyGuard, predicts the remaining hours with a trained model of how that area's heat moves through a day, and compares every start time the shift could use — returning one decision, begin at this hour, with the visit order worked out and a calibrated interval attached. Measured across Phoenix, Houston and Miami: reordering stops inside a fixed window changed the recommended sequence in zero of three cases, because site-to-site spread is 0.32–2.32 °C while the swing across a day is 5.2–9.3 °C. When a crew works dominates what order they work in by roughly an order of magnitude. It still computes the heat-aware order, and still reports it. No login, no install — reviewing a finished day runs entirely on measurements committed to the repository, so it costs nothing on a cold deployment.",
+        body: "A dispatcher marks the crew base and work sites on a map. CertiRoute reads today's street-level heat from FortyGuard, predicts the remaining hours with a trained model of how that area's heat moves through a day, and compares every start time the shift could use — returning one decision, begin at this hour, with the visit order worked out and a calibrated interval attached. Measured across Phoenix, Houston and Miami: reordering stops inside a fixed window changed the recommended sequence in zero of three cases, because site-to-site spread is 0.32–2.32 °C while the swing across a day is 5.2–9.3 °C. When a crew works dominates what order they work in by roughly an order of magnitude. Graded on nine later days, it picked the best start time on all nine. No login, no install — reviewing a finished day runs entirely on measurements committed to the repository, so it costs nothing on a cold deployment.",
         stack: ["Python", "Streamlit", "FortyGuard API", "Forecasting", "Calibrated intervals"],
-        links: [{ label: "Live ↗", href: "https://certiroute.streamlit.app/" }, { label: "GitHub ↗", href: "https://github.com/6hammad9" }] },
+        links: [{ label: "Live ↗", href: "https://certiroute.streamlit.app/" }, { label: "GitHub ↗", href: "https://github.com/6hammad9/certiroute" }] },
       { title: "Pakistan Budget Allocation, 2000–2018", tag: "R · Public finance", line: "Two decades of provincial budget splits, in R.",
         body: "Federal budget allocation across Balochistan, Sindh, Khyber Pakhtunkhwa and Punjab, cleaned one province at a time and then merged into a single dataset. R for the whole pipeline — reshaping, comparison across provinces, and the plots that make nineteen years of allocation legible on one axis.",
         stack: ["R", "Data cleaning", "Visualisation", "Public finance data"],
@@ -142,10 +143,10 @@ export const THREADS: Thread[] = [
   },
   {
     id: "research", label: "Research", x: 50, y: 11,
-    blurb: "Three publications out of TU Ilmenau's Institut für Automatisierungs- und Systemtechnik. Written up properly, full text where allowed, 40 reads and counting.",
+    blurb: "Papers and talks from my studies at TU Ilmenau. Written up properly, full text where allowed.",
     items: [
       { title: "Modeling and Temperature Control of a Peltier-Based Cooling Chamber", tag: "Research · May 2026", line: "The full engineering cycle, hardware included.",
-        body: "Physical modelling, parameter estimation, experimental system identification, stability analysis, controller design and closed-loop hardware validation — start to finish on one system. The rig: a Laird DA-045-24-02 TEC assembly bolted to an aluminium cold plate inside a 43-litre insulated box. Rise time 34 min, steady-state error under 0.3 °C, PID with anti-windup on Arduino.",
+        body: "Physical modelling, parameter estimation, experimental system identification, stability analysis, controller design and closed-loop hardware validation — start to finish on one system. The rig: a Laird DA-045-24-02 TEC assembly bolted to an aluminium cold plate inside a 43-litre insulated box. Rise time 34 min, air temperature held within ±0.3 °C, PID with anti-windup on an Arduino Mega.",
         stack: ["Control theory", "System identification", "PID", "Arduino", "Peltier / TEC"],
         links: [{ label: "Full text ↗", href: "https://www.researchgate.net/publication/405075772_Modeling_and_Temperature_Control_of_a_Peltier-Based_Cooling_Chamber" }] },
       { title: "Benchmarking Real-Time MOT in Aerial Surveillance", tag: "CCSE2026", line: "ByteTrack vs. Norfair, on drone footage.",
@@ -196,14 +197,14 @@ export const THREADS: Thread[] = [
 /** Screenshots keyed by entry title. */
 export const SHOTS: Record<string, Shot[]> = {
   "EMACS — Multi-Camera Access Control": [
-    { src: "/projects/emacs.png", cap: "Live camera view with whitelist state" },
-    { src: "/projects/emacs-2.png", cap: "Two live feeds, whitelist verdict per face" },
+    { src: "/projects/emacs-live.png", cap: "Live view: tracked face with its whitelist verdict (my rebuild)" },
+    { src: "/projects/emacs-alerts.png", cap: "Alert queue for restricted zones and unknown people" },
   ],
   "WorkAI — Industrial AI Monitoring": [
     { src: "/projects/workai-1.png", cap: "PPE violations flagged, faces anonymised" },
-    { src: "/projects/workai-2.png", cap: "Real-time monitoring dashboard" },
-    { src: "/projects/workai-3.png", cap: "Pose-estimation event log" },
-    { src: "/projects/workai-4.png", cap: "Personnel enrolment with face capture" },
+    { src: "/projects/workai-2.png", cap: "Camera registration and status" },
+    { src: "/projects/workai-3.png", cap: "Safety violation log" },
+    { src: "/projects/workai-4.png", cap: "Registering a person with face capture" },
   ],
   "UAV Multi-Object Tracking": [
     { src: "/projects/uav-mot-benchmark.png", cap: "ByteTrack and Norfair on the same frames, latency per tracker" },
@@ -213,8 +214,13 @@ export const SHOTS: Record<string, Shot[]> = {
     { src: "/projects/uav-mot-benchmark.png", cap: "ByteTrack and Norfair on the same frames, latency per tracker" },
   ],
   "QCar Autonomous Overtaking": [
-    { src: "/projects/qcar-overtake-1.png", cap: "Passing the ROSbot 2 on the main straight" },
+    { src: "/projects/qcar-overtake-1.png", cap: "QCar 2 and ROSbot 3 on the main straight" },
+    { src: "/projects/qcar-v2v-dashboard.png", cap: "Overtaking, with live V2V data from both vehicles" },
     { src: "/projects/qcar-overtake-2.png", cap: "QCar 2 through the bend, RPLidar A2M12 up top" },
+  ],
+  "Chronos-2 Holiday Forecasting": [
+    { src: "/projects/chronos-9day.png", cap: "Christmas to New Year: real load, plain Chronos-2 and the corrected forecast" },
+    { src: "/projects/chronos-hourly-bias.png", cap: "Forecast bias by hour, before and after an output correction" },
   ],
   "Campus Marketplace — TU Ilmenau": [
     { src: "/projects/campus-marketplace.png", cap: "Landing page and how it works" },
@@ -226,8 +232,9 @@ export const SHOTS: Record<string, Shot[]> = {
     { src: "/projects/debate-agent-2.png", cap: "Tool use and citation tracking" },
   ],
   "TEC Cooling Control": [
-    { src: "/projects/cooling-1.png", cap: "Open-loop step response" },
-    { src: "/projects/cooling-3.png", cap: "PID with anti-windup, settled" },
+    { src: "/projects/cooling-closedloop.png", cap: "Closed-loop PID run at 13 °C, including a disturbance" },
+    { src: "/projects/cooling-3.png", cap: "Test bench: cooler, heatsink, fan and power supply" },
+    { src: "/projects/cooling-schematic.png", cap: "Wiring: Arduino Mega, four sensors, MOSFET-driven cooler" },
   ],
 };
 
@@ -251,7 +258,7 @@ export const CORE: NodeBase = { id: "core", label: "Hammad", x: 50, y: 47 };
    =================================================================== */
 
 export const CV_LEDE =
-  "M.Sc. Computer & Systems Engineering at TU Ilmenau. Two years building computer-vision and full-stack systems that run in production. Currently extending time-series foundation models at Fraunhofer IOSB."
+  "M.Sc. Computer & Systems Engineering at TU Ilmenau. Two years building computer-vision and full-stack systems that run in production. Currently extending time-series foundation models at Fraunhofer IOSB-AST."
 
 export const CV_CONTACT: Link[] = [
   { label: "hammadnaseer2230@gmail.com", href: "mailto:hammadnaseer2230@gmail.com" },
@@ -265,17 +272,12 @@ export type CvRow = { meta: string; role: string; note?: string }
 
 export const CV_EXPERIENCE: CvRow[] = [
   {
-    meta: "2026 — now · Ilmenau",
-    role: "Machine Learning Intern — Fraunhofer IOSB",
-    note: "Extending Amazon's Chronos foundation model for energy time-series forecasting — load, generation, prices, weather — and profiling it for accuracy and runtime against public market datasets.",
+    meta: "Oct 2026 — now · Ilmenau",
+    role: "Machine Learning Intern — Fraunhofer IOSB-AST",
+    note: "Forecasting German electricity demand with Chronos-2. Cut the holiday forecast error by 70% (5,770 to 1,711 MW) without retraining the model, validated on 61 holidays from 2020 to 2026.",
   },
   {
-    meta: "2024 — 2025 · Pakistan",
-    role: "RAG Developer — Jataq Technologies",
-    note: "Built the RAG pipeline that killed the repetitive support questions and benchmarked the LLM frameworks behind the team's AI stack — alongside three production web apps on Node/React and the Docker CI/CD I ran myself.",
-  },
-  {
-    meta: "2023 — 2024 · Pakistan",
+    meta: "Feb 2023 — Dec 2024 · Pakistan",
     role: "AI Engineer — VisionTech360",
     note: "Built EMACS end to end: a multi-camera access-control platform live across several sites, with YOLOv8/ONNX inference running as its own service behind a repeatable Docker release.",
   },
@@ -298,6 +300,10 @@ export const CV_CERTIFICATIONS: CvRow[] = [
     role: "Google Data Analytics Professional Certificate",
   },
   {
+    meta: "AI · 2024",
+    role: "Oracle AI Foundation Associate",
+  },
+  {
     meta: "Backend",
     role: "Node.js: The Complete Guide — MVC, REST APIs, GraphQL",
   },
@@ -305,7 +311,7 @@ export const CV_CERTIFICATIONS: CvRow[] = [
 
 export const CV_WORKSHOPS: CvRow[] = [
   {
-    meta: "2025 · Fraunhofer IOSB-AST",
+    meta: "2026 · Fraunhofer IOSB-AST",
     role: "Dataspaces",
     note: "Hands-on session on secure, sovereign data infrastructure — data consumption and contract negotiation flows.",
   },
@@ -333,14 +339,14 @@ export const CV_PUBLICATIONS: CvPublication[] = [
 
 export const CV_SKILLS: { label: string; list: string }[] = [
   { label: "Perception", list: "YOLOv8 · ONNX Runtime · PyTorch · OpenCV · ByteTrack · Roboflow" },
-  { label: "Autonomy", list: "ROS2 · Gazebo Sim · Real-time perception · Multi-object tracking" },
+  { label: "Autonomy", list: "ROS2 · MPC / CasADi · Gazebo Sim · Real-time perception · Multi-object tracking" },
   { label: "LLM / Agents", list: "LangChain · OpenAI & Gemini APIs · RAG · Agentic workflows · MCP" },
   { label: "Server / Data", list: "Node.js · Express · FastAPI · REST · WebSockets · MongoDB · PostgreSQL" },
   { label: "Client", list: "React · Next.js · TypeScript · Redux · Tailwind" },
   { label: "Tooling", list: "Docker · CI/CD · GitHub Actions · Git · Linux" },
 ]
 
-export const CV_LANGUAGES = "English C1 full professional · German B1 · Urdu native"
+export const CV_LANGUAGES = "English C1 full professional · German A2, working towards B1 · Urdu native"
 
 /* ===================================================================
    About panel — the centre of the map.
@@ -355,20 +361,20 @@ export const ABOUT_LINKS: Link[] = [
 ]
 
 export const ABOUT_BODY: string[] = [
-  "M.Sc. Computer & Systems Engineering at TU Ilmenau, currently extending time-series foundation models at Fraunhofer IOSB. Before that: two years shipping computer-vision platforms that run live on real sites, not in a notebook.",
+  "M.Sc. Computer & Systems Engineering at TU Ilmenau, currently extending time-series foundation models at Fraunhofer IOSB-AST. Before that: two years shipping computer-vision platforms that run live on real sites, not in a notebook.",
   "I work the whole line — perception model, the service around it, the API, the dashboard someone stands in front of, the container it ships in. Each thread on this map is one of those competences, not a phase I went through.",
 ]
 
 export const ABOUT_NOW = {
-  title: "Machine Learning Intern — Fraunhofer IOSB",
+  title: "Machine Learning Intern — Fraunhofer IOSB-AST",
   sub: "Institutsteil Angewandte Systemtechnik (IOSB-AST) · Cross-Sectoral Energy Systems · Am Vogelherd 90, 98693 Ilmenau",
   topic: "Analysis and Extension of the LTM Implementation",
-  body: "I analyse and evaluate Amazon's Chronos — a large time-series model — on energy-economic series: load, generation, electricity prices, weather. Functional scope, accuracy, robustness and runtime get measured first; then I design and implement architecture extensions, adapting foundation-model methods to how energy markets actually behave, and train and evaluate against public datasets.",
+  body: "I work with Chronos-2, a pretrained time-series model, on German electricity demand. It fails on public holidays because it has no calendar information. I traced the cause, then cut the holiday error by 70% through the model's input alone, leaving its weights untouched.",
 }
 
 export const ABOUT_STATS: { figure: string; label: string }[] = [
-  { figure: "2+", label: "years full-time industry" },
-  { figure: "6", label: "production systems live" },
-  { figure: "3", label: "web apps, zero downtime" },
-  { figure: "C1 · B1", label: "English · German, Urdu native" },
+  { figure: "~2", label: "years full-time industry" },
+  { figure: "70%", label: "holiday forecast error cut" },
+  { figure: "7", label: "models on Hugging Face" },
+  { figure: "C1 · A2", label: "English · German, Urdu native" },
 ]

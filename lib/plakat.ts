@@ -189,12 +189,6 @@ export const research: Research[] = [
     body: 'Modelled a TEC system (PT2 + dead time), identified parameters via open-loop step test, and tuned a PID controller with anti-windup on Arduino. Rise time 34 min, steady-state error <0.3 °C.',
   },
   {
-    grade: 'Laufend · SS2026 Group Study',
-    red: true,
-    title: 'Modular ROS2 Autonomy',
-    body: 'A modular autonomous-driving architecture with defined subsystem interfaces for perception, control and safety. Taken from Gazebo onto a physical Quanser QCar 2: Cartographer localization, an MPC path follower and LiDAR-based overtaking of a moving ROSbot 3.',
-  },
-  {
     grade: 'Note 1,3 · Research Skills',
     title: 'UAV Multi-Object Tracking',
     body: 'Built a real-time tracking pipeline and benchmarked ByteTrack vs. Norfair on MOTA, ID-switch rate and FPS across simulated UAV flight maneuvers.',

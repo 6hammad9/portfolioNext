@@ -70,9 +70,6 @@ export const THREADS: Thread[] = [
       { title: "TEC Cooling Control", tag: "Note 1,3", line: "PID with anti-windup on an Arduino Mega. 34 min rise time.",
         body: "Modelled a thermoelectric cooling system as PT2 plus dead time, identified the parameters with an open-loop step test, then tuned a PID controller with anti-windup on an Arduino Mega. It holds the chamber within ±0.3 °C of the 13 °C setpoint.",
         stack: ["Control theory", "Arduino", "PID", "System identification"], links: [] },
-      { title: "Modular ROS2 Autonomy", tag: "Group study · SS2026", line: "Subsystem interfaces for perception, control and safety.",
-        body: "A modular autonomous-driving architecture with explicitly defined interfaces between perception, control and safety, coordinating multi-agent interaction in Gazebo Sim. The groundwork for the QCar overtaking project.",
-        stack: ["ROS2", "Gazebo Sim", "Architecture", "Safety"], links: [] },
       { title: "UAV Multi-Object Tracking", tag: "Note 1,3", line: "ByteTrack vs. Norfair, benchmarked properly.",
         body: "A real-time tracking pipeline benchmarked on MOTA, ID-switch rate and FPS across simulated UAV flight manoeuvres — the interesting result being how differently the two trackers fail rather than which one wins.",
         stack: ["ByteTrack", "Norfair", "OpenCV", "Python"], links: [] },
@@ -112,15 +109,6 @@ export const THREADS: Thread[] = [
         body: "Every rebuild starts because I saw a portfolio that looked like every other portfolio and panicked. This is the version where I stopped pretending my work fits in one column.",
         stack: ["Next.js", "TypeScript", "Tailwind"],
         links: [{ label: "GitHub ↗", href: "https://github.com/6hammad9/portfolioNext" }] },
-    ],
-  },
-  {
-    id: "art", label: "Art", x: 14, y: 44,
-    blurb: "The thread with the least code in it and the most influence over everything else. Currently under-documented, which is my fault.",
-    items: [
-      { title: "Structure before decoration", tag: "Note to self", line: "Why this site looks like a plan drawing.",
-        body: "Architecture is the one I keep coming back to: load paths, thresholds, how a building tells you where to walk without a sign. This layout is a floor plan of a brain, and the grid behind it is not decorative — it is the same grid every element sits on.",
-        stack: ["Spatial design", "Drafting", "Typography"], links: [] },
     ],
   },
   {
@@ -240,9 +228,9 @@ export const SHOTS: Record<string, Shot[]> = {
 
 export const EDGES: Edge[] = [
   ["core", "systems"], ["core", "interfaces"], ["core", "hardware"],
-  ["core", "experiments"], ["core", "web"], ["core", "art"], ["core", "data"],
+  ["core", "experiments"], ["core", "web"], ["core", "data"],
   ["systems", "hardware"], ["interfaces", "web"], ["experiments", "systems"],
-  ["art", "hardware"], ["art", "interfaces"], ["experiments", "web"],
+  ["experiments", "web"],
   ["data", "systems"], ["data", "hardware"], ["data", "experiments"],
   ["core", "research"], ["core", "models"],
   ["research", "hardware"], ["research", "data"], ["research", "systems"],
